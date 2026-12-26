@@ -14,11 +14,13 @@
 
 | 入口 | 读法 |
 | --- | --- |
-| [女皇本纪](https://qiguorenjian.netlify.app/#b16) · [桑多涅世家](https://qiguorenjian.netlify.app/#s20) · [婕德列传](https://qiguorenjian.netlify.app/#z12) | 三篇人物传记，各从传主的经历讲起。点正文里带点线的人名，可就地查看小传。 |
+| [安娜丝塔夏本纪](https://qiguorenjian.netlify.app/#b16) · [小玛丽安·吉约丹世家](https://qiguorenjian.netlify.app/#s20) · [婕德列传](https://qiguorenjian.netlify.app/#z12) | 从至冬女皇、桑多涅或婕德的经历读起。点正文里带点线的人名，可就地查看小传。 |
 | [至冬舆图](https://qiguorenjian.netlify.app/#map/snezhnaya) | 从至冬堡沿铁路读到凝露镇，点地名回看相关篇目。地图示意方位，不作游戏导航。 |
 | [隔卷对读](https://qiguorenjian.netlify.app/#pairs) | 从《母亲唱过的地方》开始，对照婕德与父母留下的歌。 |
 
 全书共 **4,689 篇**，收本纪 37 篇、世家 113 篇、列传 342 篇、小传 4,047 篇、通史 82 篇、地区志 68 篇。含剧情剧透和编者推断。段末书签可查看出处，欢迎在 [Issues](https://github.com/SSDeutschland/qiguorenjian/issues) 附上篇名、段落和相关材料勘误。
+
+篇名多用本名。记得称号也能找到人，例如搜「白沙皇」可读[《莫诺马赫本纪》](https://qiguorenjian.netlify.app/#b15)，搜「博士」可读[《赞迪克世家》](https://qiguorenjian.netlify.app/#s20a)。
 
 ## 离线阅读
 

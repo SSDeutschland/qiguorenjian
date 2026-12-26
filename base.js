@@ -96,10 +96,12 @@ function keep(){
  try{localStorage.setItem('qiguo-edition-73',JSON.stringify(profile));localOK=true}
  catch{localOK=false}
 }
+// Former headings remain searchable, including the complete title of a joint biography.
 function register(raw,guest=false){
- for(let [id,title,area,region,thumb,topic,alias]of raw){
+ for(let [id,title,area,region,thumb,topic,alias,familiar='']of raw){
   const v=id[0],no=guest?2:ordered[v].length+1;
-  const r={id,title,area,region,thumb,topic,alias,v,no};
+  if(familiar)alias+=' '+familiar+title.slice(-2);
+  const r={id,title,area,region,thumb,topic,alias,v,no,familiar};
   r.key=norm([title,alias,topic,area,region,vols[v],id].join(' '));
   rows.set(id,r);
   if(!guest){

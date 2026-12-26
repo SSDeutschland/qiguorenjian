@@ -110,7 +110,7 @@ pages.set('read',async(p,slug)=>{
  const article=await articleFor(r.id);if(!article)return;
  const title=r.title;
  const [accent,mount,foil]=palette[article.tint]||palette[r.region]||palette.蒙德;
- const deck=r.v==='x'?article.group:r.topic||r.area;
+ const deck=r.v==='x'?article.group:[r.familiar,r.topic||r.area].filter((s,i)=>s&&(i||!r.topic?.includes(s))).join(' · ');
  const chapterRegion='bszx'.includes(r.v)&&r.area.length<=20?r.area:r.region;
  const top=`<header class="read-title"><div class="breadcrumb">
  <a href="#catalog?vol=${r.v}">${vols[r.v]}</a><i></i><button data-do="contents">第 ${fmt(r.no)} 篇</button><i></i>

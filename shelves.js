@@ -6,11 +6,11 @@ function tile(r,theme='portrait',to=r.id,label='',sub=''){
  return `<a class="tile ${theme}" href="#${esc(to)}">
    <span class="tilebox">${imageTag(r.thumb,'','tileimg',front)}<i>${icon('book',18)}</i></span>
    <strong>${esc(label||shortTitle(r))}</strong>
-   <small>${esc(sub||(r.v==='x'&&!front?r.topic||r.area:r.region))}</small></a>`
+   <small>${esc(sub||[r.familiar,r.v==='x'&&!front?r.topic||r.area:r.region].filter(Boolean).join(' · '))}</small></a>`
 }
 function coverPage(){
  const last=profile.recents[0];
- const start=last?`<a class="primary continue" href="#${esc(last.pid)}">${icon('book',19)}<span>续读 · ${esc(last.title)}</span></a>`:
+ const start=last?`<a class="primary continue" href="#${esc(last.pid)}">${icon('book',19)}<span>续读 · ${esc(row(last.id||last.pid)?.title||last.title)}</span></a>`:
  `<a class="primary" href="#b01">${icon('book',19)} 从卷首读起</a>`;
  return `<section class="cover" aria-label="卷首">
   ${imageTag(core.cover.file,'蒙德城外，提米在桥头向飞鸽挥手。','panorama',true)}
@@ -105,7 +105,7 @@ function catDraw(m){
 }
 function catItems(m,from){
  return m.sort.slice(from,m.howMany).map(r=>{
-  let title=r.title,sub=r.v==='x'?[r.area,r.topic].filter(Boolean).join(' · '):r.area,to=r.id,thumb=r.thumb;
+  let title=r.title,sub=(r.v==='x'?[r.area,r.topic]:[r.familiar,r.area]).filter(Boolean).join(' · '),to=r.id,thumb=r.thumb;
   if(m.album){
    const a=m.byId.get(r.id);title=a[1];sub=a[2];thumb=a[3];to='study/'+r.id;
   }
@@ -146,7 +146,9 @@ function titleHits(q,vol=''){
   if(vol&&r.v!==vol)continue;
   if(!r.key.includes(keyword))continue;
   const title=norm(r.title);
-  const pts=title===keyword||norm(r.title.replace(/本纪|世家|列传|小传/gu,''))===keyword?0:title.startsWith(keyword)?1:title.includes(keyword)?2:norm(r.alias).includes(keyword)?3:5;
+  const exact=title===keyword||norm(r.title.replace(/(本纪|世家|列传|合传|小传)$/u,''))===keyword;
+  const known=r.familiar&&(norm(r.familiar)===keyword||r.alias.split(' ').some(n=>norm(n)===keyword));
+  const pts=exact||known?0:title.startsWith(keyword)?1:title.includes(keyword)?2:norm(r.alias).includes(keyword)?3:5;
   scored.push([pts,r]);
  }
  return scored.sort((a,b)=>a[0]-b[0]).map(item=>item[1]);
@@ -154,7 +156,7 @@ function titleHits(q,vol=''){
 function searchHits(results,q,full,prev){
  const take=30,howMany=Math.max(take,prev?.howMany||0);
  const draw=(i,j)=>results.slice(i,j).map(o=>{
-  if(!full)return compact(o,[vols[o.v],o.area,o.topic].filter((n,k,a)=>n&&!a.slice(0,k).includes(n)).join(' · '));
+  if(!full)return compact(o,[o.familiar,vols[o.v],o.area,o.topic].filter((n,k,a)=>n&&!a.slice(0,k).includes(n)).join(' · '));
   const [pid,s]=o,r=row(pid);
   return `<a class="hit" href="#${pid}"><div><small>${vols[r.v]} · ${esc(r.region)}</small><strong>${esc(r.title)}</strong>${icon('next',15)}</div><p>${excerpt(s,q)}</p></a>`
  }).join('');
